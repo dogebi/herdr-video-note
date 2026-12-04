@@ -20,7 +20,9 @@ ref/           # 원본 영상 + 한국어 자막
 ## 만든 방식
 
 1. `yt-dlp`로 720p 본편 + 한국어 자동 자막 수집
-2. `rea-video decompose --lang en`으로 샷 분해 · 화면 유형 판정 · 패키징 분석
+2. `rea-video decompose --lang en --no-stems`으로 샷 분해 · 화면 유형 판정 · 패키징 분석
+   - 10분 영상 실측 854초. stems(demucs)를 켜면 CPU에서 15분 이상 추가로 잡히므로 `--no-stems` 필수
+   - 첫 실행은 ASR 모델(sherpa-onnx SenseVoice, ~160MB) 자동 다운로드에 3~4분 더 걸린다
 3. 타임코드별 프레임을 ffmpeg로 뽑아 직접 확인 후 캡션 작성
 4. 자막 전문을 근거로 서사 구조(설치 → 무료 모델 → 반장/워커 → 보안 스킬 → 병렬 작업) 재구성
 5. 정적 HTML/CSS, 외부 의존성 없음
