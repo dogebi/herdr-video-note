@@ -1,0 +1,7 @@
+# 원본 미디어 · 분석 산출물은 저장소에 넣지 않는다
+ref/*.mp4
+ref/*.m4a
+ref/*.webm
+out/
+__pycache__/
+.DS_Store
